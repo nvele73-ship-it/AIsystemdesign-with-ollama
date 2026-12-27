@@ -75,6 +75,27 @@ cp .env.example .env                        # then paste your key after OPENAI_A
 uv run python scripts/check_setup.py        # ✅ / ❌ for Python, .env, key, and a test call
 ```
 
+### Use local Ollama instead of OpenAI
+
+Install [Ollama for Windows](https://ollama.com/download/windows), then open Command Prompt and download the models:
+
+```cmd
+ollama pull qwen3:4b
+ollama pull nomic-embed-text
+```
+
+In `.env`, set `AI_PROVIDER=ollama`, `LLM_MODEL=qwen3:4b`, and
+`EMBEDDING_MODEL=nomic-embed-text`. Ollama must be running before you start the app;
+no OpenAI API key or credits are needed. After switching embedding models, reset and
+re-ingest your documents. If GPU inference fails, set `OLLAMA_NUM_GPU=0` to use the
+CPU instead (this is slower):
+
+```cmd
+uv run python -m app.cli reset
+uv run python -m app.cli ingest
+uv run python scripts/check_setup.py
+```
+
 **One place for settings: [app/config.py](../../app/config.py).** No `os.getenv()` scattered around the code:
 - **Type-checked:** `TEMPERATURE=very hot` fails at start-up with a clear error.
 - **Defaults in one place:** model, chunk size, top-k and so on.

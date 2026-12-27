@@ -10,6 +10,7 @@ No other module reads os.environ directly. They all do:
 
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 
 from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -24,12 +25,15 @@ class Settings(BaseSettings):
 
     app_name: str = "DocuMind"
 
-    # ---- OpenAI ----
+    # ---- Model provider ----
+    ai_provider: Literal["openai", "ollama"] = "openai"
     # SecretStr hides the key when printed or logged: it shows '**********'.
     openai_api_key: SecretStr | None = None
     llm_model: str = "gpt-4o-mini"
     temperature: float = 0.0
     embedding_model: str = "text-embedding-3-small"
+    ollama_base_url: str = "http://127.0.0.1:11434"
+    ollama_num_gpu: int | None = None
 
     # ---- Vector store (Chroma, saved on disk) ----
     chroma_path: str = "storage/chroma"  # relative to the project folder

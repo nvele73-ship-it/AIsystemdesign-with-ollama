@@ -180,7 +180,7 @@ git diff 16-observability 17-ingestion-workers -- app/ingestion/ app/workers/ ap
 ├── observability/       ← Prometheus config and alert rules, the Grafana dashboard, Cloud Monitoring alerts (from 16)
 ├── docker-compose.yml   ← optional servers: Qdrant (from 03), Redis and Postgres (from 08), Prometheus, Grafana and Jaeger (16); Redis is also the ingestion queue (17)
 ├── pyproject.toml       ← dependencies (managed by uv)
-└── .env.example         ← copy to .env and add your OpenAI API key
+└── .env.example         ← copy to .env and configure OpenAI or local Ollama
 ```
 
 **Rule of thumb:**
@@ -192,14 +192,15 @@ git diff 16-observability 17-ingestion-workers -- app/ingestion/ app/workers/ ap
 
 ## 3. Quick start
 
-Prerequisites: Python 3.11+, [uv](https://docs.astral.sh/uv/), an [OpenAI API key](https://platform.openai.com/api-keys).
+Prerequisites: Python 3.11+, [uv](https://docs.astral.sh/uv/), and either an
+[OpenAI API key](https://platform.openai.com/api-keys) or [local Ollama setup](sections/01-basic-rag/README.md#use-local-ollama-instead-of-openai).
 
 ```bash
 # 1. Install dependencies into a local .venv
 uv sync
 
 # 2. Configure
-cp .env.example .env          # then put your OPENAI_API_KEY in .env
+cp .env.example .env          # OpenAI is the default; set its key, or configure Ollama
 
 # 3. Check everything works
 uv run python scripts/check_setup.py
